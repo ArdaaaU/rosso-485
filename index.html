@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="tr" data-theme="margherita">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#B8180E" />
+    <meta
+      name="description"
+      content="ROSSO 485 — Karaköy'de 485°C taş fırın ve 72 saat soğuk fermente ekşi maya pizzaları. Sinematik menü deneyimi."
+    />
+    <title>ROSSO 485 — 485°C Taş Fırın &amp; Ekşi Maya Pizzeria</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600;1,700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+
+    <!-- Smooth scroll & choreography (with graceful vanilla fallback in main.js) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  </head>
+  <body class="fx-enabled">
+    <!-- Global Fixed WebGL2 Ambient Shader Backdrop -->
+    <canvas id="gl-backdrop" aria-hidden="true"></canvas>
+
+    <!-- Global Fixed 2D Flour / Ember Particle Layer -->
+    <canvas id="fx-particles" aria-hidden="true"></canvas>
+
+    <!-- Desktop Contextual Custom Cursor -->
+    <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursor-ring" aria-hidden="true">
+      <span class="cursor-label" id="cursor-label">SCROLL</span>
+    </div>
+
+    <!-- Floating Pill Navigation -->
+    <header class="pill-nav" id="pill-nav" role="banner">
+      <a href="#hero-stage" class="nav-brand" data-cursor="BAŞA DÖN" aria-label="ROSSO 485 Ana Sayfa">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">ROSSO <em>485</em></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Ana menü">
+        <a href="#hero-stage" data-nav-link data-cursor="HİKAYE">Hikaye</a>
+        <a href="#signature-showcase" data-nav-link data-cursor="SEÇKİ">İmza Seçki</a>
+        <a href="#menu-sheet" data-nav-link data-cursor="MENÜ">Menü</a>
+        <a href="#craft-story" data-nav-link data-cursor="ZANAAT">485°C Zanaat</a>
+        <a href="#reservation" data-nav-link data-cursor="MASA">Rezervasyon</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="nav-cart-btn"
+          id="open-cart-btn"
+          aria-controls="cart-drawer"
+          aria-expanded="false"
+          data-cursor="SEPET"
+        >
+          <span class="cart-btn-label">Sepet</span>
+          <span class="cart-badge" id="nav-cart-count">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-menu-toggle"
+          id="mobile-menu-toggle"
+          aria-label="Menüyü aç"
+          aria-controls="mobile-nav-drawer"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
+      <nav aria-label="Mobil menü">
+        <a href="#hero-stage" class="mobile-nav-link"><span>01</span> Hikaye</a>
+        <a href="#signature-showcase" class="mobile-nav-link"><span>02</span> İmza Seçki</a>
+        <a href="#menu-sheet" class="mobile-nav-link"><span>03</span> Günün Menüsü</a>
+        <a href="#craft-story" class="mobile-nav-link"><span>04</span> 485°C Zanaat</a>
+        <a href="#reservation" class="mobile-nav-link"><span>05</span> Rezervasyon</a>
+      </nav>
+      <div class="mobile-nav-meta mono">
+        <p>41.0256° N · 28.9744° E</p>
+        <p>KARAKÖY, İSTANBUL</p>
+      </div>
+    </div>
+
+    <main id="main-content">
+      <!-- =====================================================
+           SECTION 1: PINNED CINEMATIC SCROLL STAGE (380vh)
+           Depth-Sandwich Hero + Interactive Projected Hotspots
+           ===================================================== -->
+      <section class="scroll-track" id="hero-stage" aria-label="ROSSO 485 Sinematik Giriş">
+        <div class="stage-sticky" id="stage-sticky">
+          <!-- Layer 1: Base Studio Gradient + Subtle Vignette -->
+          <div class="stage-bg" aria-hidden="true">
+            <div class="stage-grain"></div>
+            <div class="stage-radial-glow"></div>
+          </div>
+
+          <!-- Layer 2: Oversized Display Type Behind Focal Pizza -->
+          <div class="hero-type-back" aria-hidden="true">
+            <span class="hero-kicker mono">485°C TAŞ FIRIN · EKŞİ MAYA · KARAKÖY</span>
+            <h1 class="hero-wordmark">
+              <span class="word-line">ROSSO</span>
+              <span class="word-line word-num">485</span>
+            </h1>
+            <p class="hero-italic-accent">Ateşin Sanatı</p>
+          </div>
+
+          <!-- Layer 3: Centered Studio Pizza Subject + Projected Hotspots -->
+          <div class="hero-pizza-stage" data-cursor="SCROLL">
+            <div class="hero-pizza-wrap" id="hero-pizza-wrap">
+              <div class="hero-pizza-shadow" aria-hidden="true"></div>
+              <img
+                src="./assets/images/pizza-margherita.png"
+                alt="ROSSO 485 imza Margherita Verace Napoli pizzası"
+                class="hero-pizza-img"
+                id="hero-pizza-img"
+                width="1024"
+                height="1024"
+                decoding="async"
+                fetchpriority="high"
+              />
+
+              <!-- Layer 4a: Projected Interactive DOM Hotspots (.pf-taps) -->
+              <div class="pf-taps" id="hero-hotspots" aria-label="Malzeme detay noktaları">
+                <button
+                  type="button"
+                  class="pf-tap"
+                  data-hotspot="cornicione"
+                  style="--hx: 18%; --hy: 27%;"
+                  aria-label="01 Cornicione — 72s Ekşi Maya detayını göster"
+                  data-cursor="İNCELE"
+                >
+                  <span class="tap-pulse"></span>
+                  <span class="tap-num mono">01</span>
+                  <span class="tap-tip">
+                    <strong class="mono">01 · CORNICIONE</strong>
+                    <span>72 saat soğuk fermente ekşi maya, %68 hidrasyon ve leopar lekeli hava boşlukları.</span>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  class="pf-tap"
+                  data-hotspot="sanmarzano"
+                  style="--hx: 68%; --hy: 26%;"
+                  aria-label="02 San Marzano D.O.P. detayını göster"
+                  data-cursor="İNCELE"
+                >
+                  <span class="tap-pulse"></span>
+                  <span class="tap-num mono">02</span>
+                  <span class="tap-tip">
+                    <strong class="mono">02 · SAN MARZANO D.O.P.</strong>
+                    <span>Vezüv eteklerinde yetişen tatlı volkanik domatesler, sadece deniz tuzu ile elle ezilmiş.</span>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  class="pf-tap"
+                  data-hotspot="fiordilatte"
+                  style="--hx: 31%; --hy: 70%;"
+                  aria-label="03 Fior di Latte detayını göster"
+                  data-cursor="İNCELE"
+                >
+                  <span class="tap-pulse"></span>
+                  <span class="tap-num mono">03</span>
+                  <span class="tap-tip">
+                    <strong class="mono">03 · FIOR DI LATTE</strong>
+                    <span>Günlük taze çekilmiş manda sütü mozzarella; 90 saniyede ipeksi erime dengesi.</span>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  class="pf-tap"
+                  data-hotspot="basil"
+                  style="--hx: 71%; --hy: 67%;"
+                  aria-label="04 Taze Fesleğen detayını göster"
+                  data-cursor="İNCELE"
+                >
+                  <span class="tap-pulse"></span>
+                  <span class="tap-num mono">04</span>
+                  <span class="tap-tip">
+                    <strong class="mono">04 · TAZE FESLEĞEN</strong>
+                    <span>Fırından çıktığı saniye eklenen Napoli fesleğeni ve soğuk sıkım sızma zeytinyağı.</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Layer 4b: Edge-Pinned HUD -->
+          <div class="stage-hud" aria-live="polite">
+            <!-- Top-Left Chapter Readout -->
+            <div class="hud-top-left">
+              <span class="hud-dot" aria-hidden="true"></span>
+              <span class="mono" id="hud-chapter-label">01 — HAMUR</span>
+            </div>
+
+            <!-- Top-Right Live Telemetry -->
+            <div class="hud-top-right">
+              <div class="telemetry-item">
+                <span class="telemetry-val" id="tel-temp">485°C</span>
+                <span class="telemetry-key mono">TAŞ FIRIN</span>
+              </div>
+              <div class="telemetry-sep" aria-hidden="true"></div>
+              <div class="telemetry-item">
+                <span class="telemetry-val" id="tel-secondary">72 SA</span>
+                <span class="telemetry-key mono" id="tel-secondary-key">FERMANTASYON</span>
+              </div>
+            </div>
+
+            <!-- Bottom-Left Narrative Caption (Word-by-Word Reveal) -->
+            <div class="hud-bottom-left">
+              <p class="hud-caption-eyebrow mono" id="hud-caption-eyebrow">BÖLÜM 01 / 04</p>
+              <p class="hud-caption" id="hud-caption"></p>
+            </div>
+
+            <!-- Bottom-Right Scroll Prompt / Quick CTA -->
+            <div class="hud-bottom-right">
+              <a href="#signature-showcase" class="hud-cta-pill" data-cursor="SEÇKİ">
+                <span>İmza Seçkiye Geç</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+
+            <!-- Bottom Horizontal Scrub Progress Bar with Chapter Ticks -->
+            <div class="hud-progress-wrap" aria-hidden="true">
+              <div class="hud-progress-track">
+                <div class="hud-progress-fill" id="hud-progress-fill"></div>
+                <span class="hud-tick" style="left: 0%"></span>
+                <span class="hud-tick" style="left: 25%"></span>
+                <span class="hud-tick" style="left: 50%"></span>
+                <span class="hud-tick" style="left: 75%"></span>
+                <span class="hud-tick" style="left: 100%"></span>
+              </div>
+              <div class="hud-ticks-labels mono">
+                <span>01 HAMUR</span>
+                <span>02 ATEŞ</span>
+                <span>03 HASAT</span>
+                <span>04 SERVİS</span>
+              </div>
+            </div>
+
+            <!-- Right-Side Vertical Chapter Rail -->
+            <div class="chapter-rail" role="tablist" aria-label="Bölüm geçişleri">
+              <button
+                type="button"
+                class="rail-btn is-active"
+                data-jump-chapter="0"
+                aria-label="Bölüm 1: Hamur"
+                title="01 — Hamur"
+                data-cursor="01"
+              >
+                <span class="rail-line"></span>
+                <span class="rail-code mono">01</span>
+              </button>
+              <button
+                type="button"
+                class="rail-btn"
+                data-jump-chapter="1"
+                aria-label="Bölüm 2: Ateş"
+                title="02 — Ateş"
+                data-cursor="02"
+              >
+                <span class="rail-line"></span>
+                <span class="rail-code mono">02</span>
+              </button>
+              <button
+                type="button"
+                class="rail-btn"
+                data-jump-chapter="2"
+                aria-label="Bölüm 3: Hasat"
+                title="03 — Hasat"
+                data-cursor="03"
+              >
+                <span class="rail-line"></span>
+                <span class="rail-code mono">03</span>
+              </button>
+              <button
+                type="button"
+                class="rail-btn"
+                data-jump-chapter="3"
+                aria-label="Bölüm 4: Servis"
+                title="04 — Servis"
+                data-cursor="04"
+              >
+                <span class="rail-line"></span>
+                <span class="rail-code mono">04</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 2: DYNAMIC THEME-SWAPPING SIGNATURE SHOWCASE
+           CrowdZone Cutout + Instant Theme Swap Pattern
+           ===================================================== -->
+      <section class="signature-showcase" id="signature-showcase" aria-label="İmza Pizza Seçkisi">
+        <div class="showcase-inner">
+          <!-- Giant Background Title -->
+          <div class="showcase-bg-type" aria-hidden="true">
+            <span class="showcase-bg-word" id="showcase-bg-word">MARGHERITA</span>
+          </div>
+
+          <!-- Top Bar -->
+          <div class="showcase-head">
+            <div>
+              <span class="section-eyebrow mono">02 — İMZA SEÇKİ</span>
+              <h2 class="showcase-heading">
+                Altı Karakter, <em>Tek Ateş</em>
+              </h2>
+            </div>
+            <div class="showcase-counter mono" id="showcase-counter">01 / 06</div>
+          </div>
+
+          <!-- Main Interactive Display Grid -->
+          <div class="showcase-grid">
+            <!-- Left: Editorial Copy & Specs -->
+            <div class="showcase-info" id="showcase-info">
+              <div class="showcase-tags" id="showcase-tags"></div>
+              <h3 class="showcase-title" id="showcase-title">Margherita</h3>
+              <p class="showcase-italic-sub" id="showcase-italic-sub">Verace Napoletana</p>
+              <p class="showcase-desc" id="showcase-desc"></p>
+
+              <!-- Telemetry Spec Pills -->
+              <div class="spec-pills" id="showcase-specs"></div>
+
+              <!-- Ingredients Line -->
+              <p class="showcase-ingredients mono" id="showcase-ingredients"></p>
+            </div>
+
+            <!-- Center: Studio Overhead Pizza Frame -->
+            <div class="showcase-center">
+              <button
+                type="button"
+                class="showcase-arrow showcase-prev"
+                id="showcase-prev"
+                aria-label="Önceki pizza"
+                data-cursor="ÖNCEKİ"
+              >
+                ←
+              </button>
+
+              <div class="showcase-disc-wrap" id="showcase-disc-wrap" data-cursor="DEĞİŞTİR">
+                <div class="showcase-disc-ring" aria-hidden="true"></div>
+                <img
+                  src="./assets/images/pizza-margherita.png"
+                  alt="Margherita Verace"
+                  class="showcase-pizza-img"
+                  id="showcase-pizza-img"
+                  width="1024"
+                  height="1024"
+                />
+              </div>
+
+              <button
+                type="button"
+                class="showcase-arrow showcase-next"
+                id="showcase-next"
+                aria-label="Sonraki pizza"
+                data-cursor="SONRAKİ"
+              >
+                →
+              </button>
+            </div>
+
+            <!-- Right: Size, Price & Instant Order Controls -->
+            <div class="showcase-controls">
+              <div class="glass-order-card">
+                <span class="mono order-card-label">BOYUT SEÇİMİ</span>
+                <div class="size-toggle" role="radiogroup" aria-label="Pizza boyutu">
+                  <button
+                    type="button"
+                    class="size-btn is-active"
+                    data-size="standard"
+                    role="radio"
+                    aria-checked="true"
+                  >
+                    <span>Standart</span>
+                    <small class="mono">32 CM</small>
+                  </button>
+                  <button
+                    type="button"
+                    class="size-btn"
+                    data-size="large"
+                    role="radio"
+                    aria-checked="false"
+                  >
+                    <span>Büyük</span>
+                    <small class="mono">38 CM</small>
+                  </button>
+                </div>
+
+                <div class="price-readout">
+                  <span class="price-currency mono">₺</span>
+                  <span class="price-value" id="showcase-price">460</span>
+                </div>
+
+                <button
+                  type="button"
+                  class="cta-solid-btn"
+                  id="showcase-add-btn"
+                  data-cursor="EKLE"
+                >
+                  <span>Sepete Ekle</span>
+                  <span class="cta-plus" aria-hidden="true">+</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Numbered Selector Strip (01–06) -->
+          <div class="showcase-strip" id="showcase-strip" role="tablist" aria-label="Pizza seçici">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 3: ROUNDED-TOP WARM PAPER EDITORIAL MENU SHEET
+           designflux.io Dark-to-Paper Dual-Sheet Pattern
+           ===================================================== -->
+      <section class="paper-sheet" id="menu-sheet" aria-label="Günün Menüsü">
+        <div class="paper-inner">
+          <div class="paper-head">
+            <div class="paper-head-left">
+              <span class="section-eyebrow mono eyebrow-dark">03 — TAM MENÜ</span>
+              <h2 class="paper-title">
+                Günün <em>Menüsü</em>
+              </h2>
+            </div>
+            <p class="paper-lead">
+              Her hamur 72 saat soğuk fermantasyon sonrası 485°C meşe odunu ateşinde tam 90 saniyede pişer.
+              İtalyan D.O.P. peynir ve domateslerle, günlük sınırlı sayıda hazırlanır.
+            </p>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="menu-filters" id="menu-filters" role="tablist" aria-label="Menü kategorileri">
+            <button type="button" class="filter-chip is-active" data-filter="all" role="tab" aria-selected="true">Tümü</button>
+            <button type="button" class="filter-chip" data-filter="klasik" role="tab" aria-selected="false">Klasikler</button>
+            <button type="button" class="filter-chip" data-filter="imza" role="tab" aria-selected="false">İmza Pizzalar</button>
+            <button type="button" class="filter-chip" data-filter="beyaz" role="tab" aria-selected="false">Beyaz Taban</button>
+            <button type="button" class="filter-chip" data-filter="baslangic" role="tab" aria-selected="false">Başlangıç &amp; İçecek</button>
+            <button type="button" class="filter-chip" data-filter="tatli" role="tab" aria-selected="false">Tatlı</button>
+          </div>
+
+          <!-- Menu Grid -->
+          <div class="menu-grid" id="menu-grid" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 4: THE CRAFT — 72 SAAT & 485°C EDITORIAL STORY
+           ===================================================== -->
+      <section class="craft-section" id="craft-story" aria-label="485°C Zanaat Hikayesi">
+        <div class="craft-inner">
+          <div class="craft-head">
+            <span class="section-eyebrow mono eyebrow-dark">04 — ZANAAT</span>
+            <h2 class="craft-title">
+              Sabırla Bekler,<br /><em>Ateşle Uyanır.</em>
+            </h2>
+          </div>
+
+          <!-- Asymmetric 2-Column Editorial Layout -->
+          <div class="craft-grid">
+            <figure class="craft-figure craft-figure-wide" data-parallax="0.06">
+              <div class="craft-img-box">
+                <img
+                  src="./assets/images/craft-oven.png"
+                  alt="485 derece yanan geleneksel kubbeli Napoli taş fırını"
+                  loading="lazy"
+                  width="1280"
+                  height="720"
+                />
+              </div>
+              <figcaption class="craft-caption">
+                <span class="mono">FIG. 01 — MEŞE ODUNU &amp; BİSKÜVİ TAŞ</span>
+                <p>Kubbe içi 485°C'ye ulaştığında fırın tabanı hamura dokunduğu ilk 12 saniyede dış kabuğu mühürler, içi bulut gibi yumuşak kalır.</p>
+              </figcaption>
+            </figure>
+
+            <div class="craft-side-col">
+              <figure class="craft-figure craft-figure-tall" data-parallax="-0.05">
+                <div class="craft-img-box">
+                  <img
+                    src="./assets/images/craft-dough.png"
+                    alt="72 saat soğuk fermente ekşi maya pizza hamuru bezeleri"
+                    loading="lazy"
+                    width="1024"
+                    height="768"
+                  />
+                </div>
+                <figcaption class="craft-caption">
+                  <span class="mono">FIG. 02 — 72 SAAT SOĞUK FERMANTASYON</span>
+                  <p>İtalyan Tipo 00 un, %68 hidrasyon ve 18 yıllık ana ekşi maya ile sindirimi hafif, aromatik gözenekli doku.</p>
+                </figcaption>
+              </figure>
+
+              <!-- Kinetic Stat Blocks -->
+              <div class="craft-stats">
+                <div class="stat-block">
+                  <span class="stat-num">72<em>sa</em></span>
+                  <span class="stat-lbl mono">SOĞUK FERMANTASYON</span>
+                </div>
+                <div class="stat-block">
+                  <span class="stat-num">485<em>°C</em></span>
+                  <span class="stat-lbl mono">KUBBE SICAKLIĞI</span>
+                </div>
+                <div class="stat-block">
+                  <span class="stat-num">90<em>sn</em></span>
+                  <span class="stat-lbl mono">PİŞME SÜRESİ</span>
+                </div>
+                <div class="stat-block">
+                  <span class="stat-num">%100</span>
+                  <span class="stat-lbl mono">İTALYAN UNU</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DOP Ingredients Marquee Strip -->
+        <div class="dop-marquee" aria-label="Kullanılan D.O.P. malzemeler">
+          <div class="marquee-track mono">
+            <span>SAN MARZANO D.O.P.</span><span class="m-dot">✦</span>
+            <span>FIOR DI LATTE</span><span class="m-dot">✦</span>
+            <span>BRONTE ANTEP FISTIĞI</span><span class="m-dot">✦</span>
+            <span>BURRATA DI ANDRIA</span><span class="m-dot">✦</span>
+            <span>TARTUFO NERO</span><span class="m-dot">✦</span>
+            <span>CALABRIA NDUJA</span><span class="m-dot">✦</span>
+            <span>TAGGIASCA ZEYTİN</span><span class="m-dot">✦</span>
+            <span>TIPO 00 UN</span><span class="m-dot">✦</span>
+            <span>SAN MARZANO D.O.P.</span><span class="m-dot">✦</span>
+            <span>FIOR DI LATTE</span><span class="m-dot">✦</span>
+            <span>BRONTE ANTEP FISTIĞI</span><span class="m-dot">✦</span>
+            <span>BURRATA DI ANDRIA</span><span class="m-dot">✦</span>
+            <span>TARTUFO NERO</span><span class="m-dot">✦</span>
+            <span>CALABRIA NDUJA</span><span class="m-dot">✦</span>
+            <span>TAGGIASCA ZEYTİN</span><span class="m-dot">✦</span>
+            <span>TIPO 00 UN</span><span class="m-dot">✦</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 5: DARK WEBGL2 CONTOUR FOOTER &
+           3-STEP INLINE RESERVATION BRIEF
+           ===================================================== -->
+      <footer class="contour-footer" id="reservation" aria-label="Rezervasyon ve İletişim">
+        <div class="footer-inner">
+          <div class="footer-grid">
+            <!-- Left: Editorial Intro & Location Meta -->
+            <div class="footer-brand-col">
+              <span class="section-eyebrow mono">05 — REZERVASYON</span>
+              <h2 class="footer-title">
+                Fırın Başında<br /><em>Yeriniz Hazır.</em>
+              </h2>
+              <p class="footer-sub">
+                Akşam servisinde sınırlı sayıda hamur açıyoruz. Fırın barından ateşi izlemek ya da terasta gün batımını yakalamak için masanızı önceden ayırtın.
+              </p>
+
+              <div class="footer-meta-cards">
+                <div class="meta-card">
+                  <span class="mono meta-key">YEREL SAAT (İSTANBUL)</span>
+                  <span class="meta-clock mono" id="ist-clock">--:--:--</span>
+                </div>
+                <div class="meta-card">
+                  <span class="mono meta-key">KOORDİNATLAR</span>
+                  <span class="meta-val mono">41.0256° N · 28.9744° E</span>
+                </div>
+              </div>
+
+              <div class="footer-address">
+                <p><strong>Kemankeş Karamustafa Paşa Mah., Mumhane Cad. No:48</strong><br />Karaköy, Beyoğlu / İstanbul</p>
+                <p class="mono hours-line">SAL – PAZ · 12:30 – 23:30 (PAZARTESİ KAPALI)</p>
+                <div class="footer-contact-links">
+                  <a href="tel:+902124850485" class="contact-pill mono" data-cursor="ARA">+90 (212) 485 04 85</a>
+                  <a
+                    href="https://wa.me/902124850485?text=Merhaba%20ROSSO%20485%2C%20rezervasyon%20bilgisi%20almak%20istiyorum."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact-pill contact-pill-accent mono"
+                    data-cursor="WHATSAPP"
+                  >
+                    WhatsApp Hattı ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: 3-Step Interactive Reservation Brief -->
+            <div class="footer-form-col">
+              <div class="res-card" id="res-card">
+                <div class="res-steps-head mono" aria-label="Rezervasyon adımları">
+                  <span class="res-step-ind is-active" data-step-ind="1">01 · Tarih</span>
+                  <span class="res-step-ind" data-step-ind="2">02 · Alan</span>
+                  <span class="res-step-ind" data-step-ind="3">03 · Onay</span>
+                </div>
+
+                <form id="reservation-form" novalidate>
+                  <!-- STEP 1 -->
+                  <div class="res-panel is-active" data-step-panel="1">
+                    <h3 class="res-panel-title">Ne zaman geleceksiniz?</h3>
+                    <div class="form-row">
+                      <label class="field">
+                        <span class="mono">TARİH</span>
+                        <input type="date" id="res-date" required />
+                      </label>
+                      <label class="field">
+                        <span class="mono">SAAT</span>
+                        <select id="res-time" required>
+                          <option value="18:30">18:30</option>
+                          <option value="19:30">19:30</option>
+                          <option value="20:30" selected>20:30</option>
+                          <option value="21:30">21:30</option>
+                          <option value="22:15">22:15</option>
+                        </select>
+                      </label>
+                    </div>
+
+                    <div class="field">
+                      <span class="mono">KİŞİ SAYISI</span>
+                      <div class="guest-pills" role="radiogroup" aria-label="Kişi sayısı">
+                        <button type="button" class="guest-btn is-active" data-guests="2 Kişi">2</button>
+                        <button type="button" class="guest-btn" data-guests="3 Kişi">3</button>
+                        <button type="button" class="guest-btn" data-guests="4 Kişi">4</button>
+                        <button type="button" class="guest-btn" data-guests="6 Kişi">6</button>
+                        <button type="button" class="guest-btn" data-guests="8+ Kişi">8+</button>
+                      </div>
+                    </div>
+
+                    <div class="res-nav">
+                      <span></span>
+                      <button type="button" class="cta-solid-btn" data-res-next="2" data-cursor="İLERİ">
+                        <span>Alan Seçimine Geç</span>
+                        <span aria-hidden="true">→</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- STEP 2 -->
+                  <div class="res-panel" data-step-panel="2">
+                    <h3 class="res-panel-title">Nasıl oturmayı tercih edersiniz?</h3>
+                    <div class="area-options" role="radiogroup" aria-label="Oturma alanı">
+                      <button type="button" class="area-card is-active" data-area="Fırın Barı">
+                        <strong class="area-name">Fırın Barı</strong>
+                        <span class="area-desc">485°C taş fırına karşı şeflerin ritmini en yakından izleyin.</span>
+                      </button>
+                      <button type="button" class="area-card" data-area="İç Salon">
+                        <strong class="area-name">İç Salon</strong>
+                        <span class="area-desc">Yüksek tavanlı taş duvarlar, loş ışık ve sakin sohbet atmosferi.</span>
+                      </button>
+                      <button type="button" class="area-card" data-area="Teras">
+                        <strong class="area-name">Teras</strong>
+                        <span class="area-desc">Karaköy sokak esintisi ve akşam lambaları altında açık hava masası.</span>
+                      </button>
+                    </div>
+
+                    <div class="res-nav">
+                      <button type="button" class="ghost-btn mono" data-res-prev="1">← Geri</button>
+                      <button type="button" class="cta-solid-btn" data-res-next="3" data-cursor="İLERİ">
+                        <span>Bilgilerinize Geç</span>
+                        <span aria-hidden="true">→</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- STEP 3 -->
+                  <div class="res-panel" data-step-panel="3">
+                    <h3 class="res-panel-title">Son dokunuş</h3>
+                    <div class="form-row">
+                      <label class="field">
+                        <span class="mono">AD SOYAD</span>
+                        <input type="text" id="res-name" placeholder="Örn. Deniz Aksoy" required />
+                      </label>
+                      <label class="field">
+                        <span class="mono">TELEFON</span>
+                        <input type="tel" id="res-phone" placeholder="05XX XXX XX XX" required />
+                      </label>
+                    </div>
+                    <label class="field">
+                      <span class="mono">ÖZEL NOT (İSTEĞE BAĞLI)</span>
+                      <input type="text" id="res-note" placeholder="Alerji, kutlama veya pencere kenarı tercihi..." />
+                    </label>
+
+                    <div class="res-summary mono" id="res-summary"></div>
+                    <p class="form-error mono" id="res-error" hidden></p>
+
+                    <div class="res-nav">
+                      <button type="button" class="ghost-btn mono" data-res-prev="2">← Geri</button>
+                      <button type="submit" class="cta-solid-btn" data-cursor="ONAYLA">
+                        <span>Rezervasyonu Tamamla</span>
+                        <span aria-hidden="true">✓</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- CONFIRMATION STATE -->
+                  <div class="res-panel res-confirmed" data-step-panel="done">
+                    <span class="confirmed-badge mono">REZERVASYON TALEBİ ALINDI</span>
+                    <h3 class="res-panel-title">Teşekkürler, <em id="res-done-name">Misafirimiz</em></h3>
+                    <p id="res-done-detail" class="res-done-copy"></p>
+                    <p class="mono res-done-ref" id="res-done-ref">REF: R485-0000</p>
+                    <button type="button" class="ghost-btn mono" id="res-reset-btn">Yeni Rezervasyon Oluştur</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer-bottom mono">
+            <span>© 2026 ROSSO 485 — KARAKÖY, İSTANBUL</span>
+            <span>485°C TAŞ FIRIN · EKŞİ MAYA PIZZERIA</span>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- =====================================================
+         GLASSMORPHISM ORDER CART DRAWER
+         data-lenis-prevent ensures independent inner scroll
+         ===================================================== -->
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    <aside
+      class="cart-drawer"
+      id="cart-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Sipariş Sepeti"
+      aria-hidden="true"
+      data-lenis-prevent="true"
+    >
+      <div class="drawer-head">
+        <div>
+          <span class="mono drawer-eyebrow">SİPARİŞ SEPETİ</span>
+          <h2 class="drawer-title">Seçimleriniz</h2>
+        </div>
+        <button
+          type="button"
+          class="drawer-close"
+          id="close-cart-btn"
+          aria-label="Sepeti kapat"
+          data-cursor="KAPAT"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="drawer-body" id="cart-items-list" data-lenis-prevent="true">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="drawer-foot" id="cart-drawer-foot">
+        <div class="drawer-summary-row">
+          <span class="mono">ARA TOPLAM</span>
+          <span class="drawer-subtotal" id="cart-subtotal">₺0</span>
+        </div>
+        <p class="drawer-note mono">Taze pişirim · Masaya servis veya gel-al 20–25 dk</p>
+        <button type="button" class="cta-solid-btn drawer-submit" id="checkout-btn" data-cursor="GÖNDER">
+          <span>Siparişi Onayla</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <div class="drawer-confirmed" id="cart-confirmed" hidden>
+        <span class="confirmed-badge mono">SİPARİŞ FIRINA İLETİLDİ</span>
+        <h3>Afiyet Olsun!</h3>
+        <p>Pizzalarınız 485°C taş fırına hazırlanmak üzere mutfağa iletildi. Tahmini süre <strong>20–25 dakika</strong>.</p>
+        <button type="button" class="ghost-btn mono" id="cart-done-reset">Menüye Dön</button>
+      </div>
+    </aside>
+
+    <!-- Subtle Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
